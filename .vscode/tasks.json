@@ -1,0 +1,31 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build (iverilog)",
+      "type": "shell",
+      "command": "make build",
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "label": "Simulate (vvp)",
+      "type": "shell",
+      "command": "make sim",
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "Open Wave (gtkwave)",
+      "type": "shell",
+      "command": "make wave",
+      "problemMatcher": []
+    },
+    {
+      "label": "Clean",
+      "type": "shell",
+      "command": "make clean",
+      "problemMatcher": []
+    }
+  ]
+}

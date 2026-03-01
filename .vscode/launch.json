@@ -1,0 +1,11 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Simulate (Make)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "make sim"
+    }
+  ]
+}

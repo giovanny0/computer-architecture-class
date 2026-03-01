@@ -1,0 +1,31 @@
+pacman -Syu
+# close/reopen UCRT64 terminal after update if it tells you to
+pacman -S --needed \
+  mingw-w64-ucrt-x86_64-toolchain \
+  mingw-w64-ucrt-x86_64-iverilog \
+  mingw-w64-ucrt-x86_64-gtkwave \
+  make \
+  git \
+  mingw-w64-ucrt-x86_64-verilator
+
+
+
+
+  ARQUI/
+  src/
+    alu.sv
+    comparator.sv
+  tb/
+    tb_top.sv
+  .vscode/
+    settings.json
+    tasks.json
+    launch.json
+  Makefile
+
+
+In your testbench, make sure you dump the VCD:
+  initial begin
+  $dumpfile("wave.vcd");
+  $dumpvars(0, tb_top);
+end

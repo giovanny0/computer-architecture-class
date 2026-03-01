@@ -1,0 +1,16 @@
+{
+  "terminal.integrated.defaultProfile.linux": "bash",
+
+  "terminal.integrated.cwd": "${workspaceFolder}",
+
+  "files.associations": {
+    "*.v": "verilog",
+    "*.sv": "systemverilog",
+    "*.vh": "verilog",
+    "*.svh": "systemverilog"
+  },
+
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "files.trimTrailingWhitespace": true
+}
