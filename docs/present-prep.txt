@@ -1,0 +1,17 @@
+⚠️ One tiny thing (not wrong, just “extra polish”)
+
+In comparator, when AL=1, you check:
+
+if ($signed(Rslt) < 0)
+
+You don't explicitly check zero first. It still works because:
+
+If Rslt < 0 → 100
+
+Else if Rslt > 0 → 010
+
+Else → 001
+
+So zero lands in the final else. That’s correct.
+
+Just be ready to explain that if asked.

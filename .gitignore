@@ -1,0 +1,9 @@
+# Verilog simulation artifacts
+sim.out
+wave.vcd
+src/
+tb/
+
+# Output logs: keep folder with one placeholder only
+output_logs/*
+!output_logs/output-logs-will-go-here

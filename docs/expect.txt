@@ -1,0 +1,31 @@
+Why your code works + what output you should expect
+Your run is correct for the code in project_phase1.v (line 1).
+With OA=0x9C000038 and OB=0x70000003 (lines 194-195), you should expect:
+
+VCD info... (wave dump enabled, line 191)
+Header row (line 221)
+18 result rows (from op_seq[0..17], lines 197-214)
+$finish called at 77000 (1ps) (line 235)
+CR meaning from comparator (lines 88-113):
+
+100 = less-than, 010 = greater-than, 001 = equal
+Line-by-line review of your log:
+
+0000 LSL OA << 3 -> 0xE00001C0 (-536870464), CR=100 (signed OA<OB), CA=0 OV=0
+0001 LSR OA >> 3 -> 0x13800007 (327155719), CR=100
+0010 ASR signed(OA) >>> 3 -> 0xF3800007 (-209715193), CR=100
+0011 ADD OA+OB -> 0x0C00003B (201326651), CA=1 OV=0, CR=100
+0100 ADDC with CAi=0 -> same result, CR=010 (now unsigned compare OA>OB)
+0101 SUB does OB-OA -> 0xD3FFFFCB (-738197557), CA=1 OV=1, CR=010
+0110 SUBC with CAi=0 -> same as line 6
+0111 AND -> 0x10000000 (268435456), CR=010
+1000 OR -> 0xFC00003B (-67108805), AL=1 so CR based on Rslt sign -> 100
+1001 XOR -> 0xEC00003B (-335544261), CR=100
+1010 NOR -> 0x03FFFFC4 (67108804), CR=010
+1011 NAND -> 0xEFFFFFFF (-268435457), CR=100
+1100 pass OA -> 0x9C000038 (-1677721544), CR=100
+1101 pass OB -> 0x70000003 (1879048195), CR=010
+0011 ADD with CAi=1 (ignored by opcode 0011) -> same as line 4, CR=010 (AL mode, result positive)
+0100 ADDC with CAi=1 -> 0x0C00003C (201326652), CR=010
+0101 SUB (OB-OA, ignores CAi) -> same as line 6, CR=100 (AL mode, negative result)
+0110 SUBC (OB-OA+1) -> 0xD3FFFFCC (-738197556), CR=100

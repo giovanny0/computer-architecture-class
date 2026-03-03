@@ -4,16 +4,16 @@
 // ALU
 // =========================================================
 module alu (
-  input  logic [31:0] OA,
-  input  logic [31:0] OB,
-  input  logic [3:0]  OP,
-  input  logic        CAi,
-  output logic [31:0] Rslt,
-  output logic        CA,
-  output logic        OV
+  input  [31:0] OA,
+  input  [31:0] OB,
+  input  [3:0]  OP,
+  input         CAi,
+  output reg [31:0] Rslt,
+  output reg        CA,
+  output reg        OV
 );
-  logic [32:0] uext;
-  logic signed [32:0] sext;
+  reg [32:0] uext;
+  reg signed [32:0] sext;
 
   localparam signed [32:0] S32_MAX = 33'sd2147483647;
   localparam signed [32:0] S32_MIN = -33'sd2147483648;
@@ -75,15 +75,15 @@ module alu (
 endmodule
 
 // =========================================================
-// Comparator
+// Comparador
 // =========================================================
 module comparator (
-  input  logic [31:0] OA,
-  input  logic [31:0] OB,
-  input  logic [31:0] Rslt,
-  input  logic        UN,
-  input  logic        AL,
-  output logic [2:0]  CR
+  input  [31:0] OA,
+  input  [31:0] OB,
+  input  [31:0] Rslt,
+  input         UN,
+  input         AL,
+  output reg [2:0]  CR
 );
   always @* begin
     if (AL) begin
@@ -115,19 +115,19 @@ module comparator (
 endmodule
 
 // =========================================================
-// Top-level Structural Block
+// Top-level Structural Block (combina mi ALU con el comparador)
 // =========================================================
 module top_sb (
-  input  logic [31:0] OA,
-  input  logic [31:0] OB,
-  input  logic [3:0]  OP,
-  input  logic        UN,
-  input  logic        AL,
-  input  logic        CAi,
-  output logic [31:0] Rslt,
-  output logic [2:0]  CR,
-  output logic        CA,
-  output logic        OV
+  input  [31:0] OA,
+  input  [31:0] OB,
+  input  [3:0]  OP,
+  input         UN,
+  input         AL,
+  input         CAi,
+  output [31:0] Rslt,
+  output [2:0]  CR,
+  output        CA,
+  output        OV
 );
   alu u_alu (
     .OA(OA),
@@ -153,18 +153,18 @@ endmodule
 // Testbench
 // =========================================================
 module tb_top;
-  logic [31:0] OA;
-  logic [31:0] OB;
-  logic [3:0]  OP;
-  logic        UN;
-  logic        AL;
-  logic        CAi;
+  reg [31:0] OA;
+  reg [31:0] OB;
+  reg [3:0]  OP;
+  reg        UN;
+  reg        AL;
+  reg        CAi;
 
-  logic [31:0] Rslt;
-  logic [2:0]  CR;
-  logic        CA;
-  logic        OV;
-  logic signed [31:0] Rslt_s;
+  wire [31:0] Rslt;
+  wire [2:0]  CR;
+  wire        CA;
+  wire        OV;
+  wire signed [31:0] Rslt_s;
 
   assign Rslt_s = Rslt;
 
@@ -181,16 +181,13 @@ module tb_top;
     .OV(OV)
   );
 
-  logic [3:0] op_seq [0:17];
-  logic       cai_seq[0:17];
-  logic       al_seq [0:17];
-  logic       un_seq [0:17];
-  int i;
+  reg [3:0] op_seq [0:17];
+  reg       cai_seq[0:17];
+  reg       al_seq [0:17];
+  reg       un_seq [0:17];
+  integer i;
 
   initial begin
-    $dumpfile("wave.vcd");
-    $dumpvars(0, tb_top);
-
     OA = 32'b10011100000000000000000000111000;
     OB = 32'b01110000000000000000000000000011;
 
@@ -218,8 +215,8 @@ module tb_top;
     AL  = al_seq[0];
     UN  = un_seq[0];
 
-    $display("OP    Rslt(dec)      Rslt(bin)                          CR#  CA OV");
-    $monitor("%b %12d %032b %03b   %b  %b",
+    $display("OP   | Rslt(dec)   | Rslt(bin)                        | CR# | CA | OV");
+    $monitor("%b | %11d | %032b | %03b |  %b |  %b",
              OP, Rslt_s, Rslt, CR, CA, OV);
 
     #1;

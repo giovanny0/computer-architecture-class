@@ -2,16 +2,34 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Build (iverilog)",
+      "label": "Build + Run (phase1, with log)",
       "type": "shell",
-      "command": "make build",
+      "command": "${workspaceFolder}/scripts/run_phase1_with_log.sh",
       "problemMatcher": [],
-      "group": "build"
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared",
+        "showReuseMessage": true,
+        "clear": false
+      }
     },
     {
       "label": "Simulate (vvp)",
       "type": "shell",
       "command": "make sim",
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "Build + Run (phase1, with wave.vcd)",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/run_phase1_with_wave.sh",
       "problemMatcher": [],
       "group": "test"
     },

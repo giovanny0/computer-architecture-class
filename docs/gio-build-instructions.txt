@@ -1,0 +1,4 @@
+run
+
+iverilog -o sim.out project_phase1.v && vvp sim.out
+
